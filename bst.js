@@ -185,6 +185,21 @@ class Tree {
     callback(node); // Visit
   }
 
+  //    Height function
+  height(value) {
+    const node = this.find(value);
+    if (!node) return null; // value not found
+
+    const calcHeight = (node) => {
+      if (node === null) return -1; // base case
+      const leftHeight = calcHeight(node.left);
+      const rightHeight = calcHeight(node.right);
+      return Math.max(leftHeight, rightHeight) + 1;
+    };
+
+    return calcHeight(node);
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
