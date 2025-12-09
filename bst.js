@@ -91,6 +91,23 @@ class Tree {
     this.root = deleteRecursively(this.root, value);
   }
 
+  //    find(value)
+  find(value) {
+    let current = this.root;
+
+    while (current !== null) {
+      if (value === current.data) return current;
+
+      if (value < current.data) {
+        current = current.left;
+      } else {
+        current = current.right;
+      }
+    }
+
+    return null; // Not found
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
@@ -112,5 +129,12 @@ class Tree {
 const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 
 console.log(tree.root);
+tree.prettyPrint();
+
+tree.insert(15);
+tree.insert(5);
+tree.deleteItem(7);
 
 tree.prettyPrint();
+console.log(tree.find(1));
+console.log(tree.find(2));
