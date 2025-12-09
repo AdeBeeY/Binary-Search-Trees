@@ -146,6 +146,45 @@ class Tree {
     this.levelOrderForEachRecursive(callback, queue);
   }
 
+  //   InOrderForEach (Version)
+  inOrderForEach(callback, node = this.root) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    if (node === null) return;
+
+    this.inOrderForEach(callback, node.left); // Left
+    callback(node); // Visit
+    this.inOrderForEach(callback, node.right); // Right
+  }
+
+  //   PreOrderForEach (Version)
+  preOrderForEach(callback, node = this.root) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    if (node === null) return;
+
+    callback(node); // Visit
+    this.preOrderForEach(callback, node.left); // Left
+    this.preOrderForEach(callback, node.right); // Right
+  }
+
+  //   PostOrderForEach (Version)
+  postOrderForEach(callback, node = this.root) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    if (node === null) return;
+
+    this.postOrderForEach(callback, node.left); // Left
+    this.postOrderForEach(callback, node.right); // Right
+    callback(node); // Visit
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
@@ -185,3 +224,12 @@ tree.levelOrderForEach((node) => {
 tree.levelOrderForEachRecursive((node) => {
   console.log("Visited Recursively:", node.data);
 });
+
+console.log("In-order:");
+tree.inOrderForEach((node) => console.log(node.data));
+
+console.log("Pre-order:");
+tree.preOrderForEach((node) => console.log(node.data));
+
+console.log("Post-order:");
+tree.postOrderForEach((node) => console.log(node.data));
