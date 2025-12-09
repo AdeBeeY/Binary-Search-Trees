@@ -31,6 +31,22 @@ class Tree {
     return buildRecursive(cleanAndSorted);
   }
 
+  insert(value) {
+    const insertRecursively = (node, value) => {
+      if (node === null) return new Node(value);
+
+      if (value < node.data) {
+        node.left = insertRecursively(node.left, value);
+      } else if (value > node.data) {
+        node.right = insertRecursively(node.right, value);
+      }
+      // If equal, do nothing (remove duplicates rule)
+      return node;
+    };
+
+    this.root = insertRecursively(this.root, value);
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
