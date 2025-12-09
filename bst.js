@@ -108,6 +108,44 @@ class Tree {
     return null; // Not found
   }
 
+  //   LevelOrderForEach (Itereation Version)
+  levelOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    if (!this.root) return;
+
+    const queue = [this.root];
+
+    while (queue.length > 0) {
+      const node = queue.shift();
+
+      callback(node); // perform action on this node
+
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
+    }
+  }
+
+  // LevelOrderForEach (Recursion Version)
+  levelOrderForEachRecursive(callback, queue = [this.root]) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    if (queue.length === 0) return;
+
+    const node = queue.shift();
+
+    callback(node);
+
+    if (node.left) queue.push(node.left);
+    if (node.right) queue.push(node.right);
+
+    this.levelOrderForEachRecursive(callback, queue);
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
@@ -138,3 +176,12 @@ tree.deleteItem(7);
 tree.prettyPrint();
 console.log(tree.find(1));
 console.log(tree.find(2));
+
+tree.levelOrderForEach((node) => {
+  console.log("Visited:", node.data);
+});
+
+// Or recursive:
+tree.levelOrderForEachRecursive((node) => {
+  console.log("Visited Recursively:", node.data);
+});
