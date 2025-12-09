@@ -31,6 +31,7 @@ class Tree {
     return buildRecursive(cleanAndSorted);
   }
 
+  //    Insert Item
   insert(value) {
     const insertRecursively = (node, value) => {
       if (node === null) return new Node(value);
@@ -45,6 +46,49 @@ class Tree {
     };
 
     this.root = insertRecursively(this.root, value);
+  }
+
+  //    Delete item
+  deleteItem(value) {
+    const deleteRecursively = (node, value) => {
+      if (node === null) return null;
+
+      if (value < node.data) {
+        node.left = deleteRecursively(node.left, value);
+        return node;
+      }
+
+      if (value > node.data) {
+        node.right = deleteRecursively(node.right, value);
+        return node;
+      }
+
+      // Node is found — now handle the 3 cases;
+
+      // Case 1: No children
+      if (!node.left && !node.right) return null;
+
+      // Case 2: One child
+      if (!node.left) return node.right;
+      if (!node.right) return node.left;
+
+      // Case 3: Two children
+      // Find inorder successor (smallest value in right subtree)
+      let successor = node.right;
+      while (successor.left !== null) {
+        successor = successor.left;
+      }
+
+      // Replace node's value with successor's
+      node.data = successor.data;
+
+      // Delete the successor
+      node.right = deleteRecursively(node.right, successor.data);
+
+      return node;
+    };
+
+    this.root = deleteRecursively(this.root, value);
   }
 
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
