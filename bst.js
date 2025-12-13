@@ -241,6 +241,17 @@ class Tree {
     return checkBalance(node) !== -1;
   }
 
+  //    rebalance Function
+  rebalance() {
+    const values = [];
+
+    // In-order traversal to get sorted values
+    this.inOrderForEach((node) => values.push(node.data));
+
+    // Rebuild balanced tree
+    this.root = this.buildTree(values);
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
