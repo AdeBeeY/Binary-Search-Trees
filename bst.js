@@ -222,6 +222,25 @@ class Tree {
     return null; // value not found
   }
 
+  //    isBalanced Function
+  isBalanced(node = this.root) {
+    const checkBalance = (node) => {
+      if (node === null) return 0;
+
+      const leftHeight = checkBalance(node.left);
+      if (leftHeight === -1) return -1;
+
+      const rightHeight = checkBalance(node.right);
+      if (rightHeight === -1) return -1;
+
+      if (Math.abs(leftHeight - rightHeight) > 1) return -1;
+
+      return Math.max(leftHeight, rightHeight) + 1;
+    };
+
+    return checkBalance(node) !== -1;
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
@@ -271,6 +290,6 @@ tree.preOrderForEach((node) => console.log(node.data));
 console.log("Post-order:");
 tree.postOrderForEach((node) => console.log(node.data));
 
-console.log("Tree Height:")
+console.log("Tree Height:");
 console.log(tree.height(4));
 console.log(tree.depth(4));
