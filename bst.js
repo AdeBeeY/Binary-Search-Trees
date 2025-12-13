@@ -270,6 +270,73 @@ class Tree {
   };
 }
 
+//  Helper Function
+function generateRandomArray(size = 15, max = 100) {
+  return Array.from({ length: size }, () => Math.floor(Math.random() * max));
+}
+
+//  Driver Script
+
+// 1. Create a BST from random numbers < 100
+const randomArray = generateRandomArray();
+console.log("Random Array:", randomArray);
+
+const tree2 = new Tree(randomArray);
+
+// 2. Confirm the tree is balanced
+console.log("Is tree balanced?", tree2.isBalanced());
+
+// 3. Print elements in different traversal orders
+console.log("\nLevel Order:");
+tree2.levelOrderForEach((node) => console.log(node.data));
+
+console.log("\nPre Order:");
+tree2.preOrderForEach((node) => console.log(node.data));
+
+console.log("\nPost Order:");
+tree2.postOrderForEach((node) => console.log(node.data));
+
+console.log("\nIn Order:");
+tree2.inOrderForEach((node) => console.log(node.data));
+
+// 4. Unbalance the tree by adding numbers > 100
+tree2.insert(101);
+tree2.insert(150);
+tree2.insert(200);
+tree2.insert(300);
+tree2.insert(400);
+
+// 5. Confirm the tree is unbalanced
+console.log(
+  "\nIs tree balanced after inserting large values?",
+  tree2.isBalanced()
+);
+
+// 6. Rebalance the tree. Visually confirm structure before and after rebalance
+console.log("\nStructure before Rebalance:");
+tree2.prettyPrint();
+
+tree2.rebalance();
+
+console.log("\nStructure after Rebalance:");
+tree2.prettyPrint();
+
+// 7. Confirm the tree is balanced again
+console.log("Is tree balanced after rebalance?", tree2.isBalanced());
+
+// 8. Print elements again in all traversal orders
+console.log("\nLevel Order (After Rebalance):");
+tree2.levelOrderForEach((node) => console.log(node.data));
+
+console.log("\nPre Order (After Rebalance):");
+tree2.preOrderForEach((node) => console.log(node.data));
+
+console.log("\nPost Order (After Rebalance):");
+tree2.postOrderForEach((node) => console.log(node.data));
+
+console.log("\nIn Order (After Rebalance):");
+tree2.inOrderForEach((node) => console.log(node.data));
+
 const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 
 console.log(tree.root);
