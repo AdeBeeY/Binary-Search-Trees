@@ -200,6 +200,28 @@ class Tree {
     return calcHeight(node);
   }
 
+  //    Depth function
+  depth(value) {
+    let current = this.root;
+    let depthCounter = 0;
+
+    while (current !== null) {
+      if (value === current.data) {
+        return depthCounter;
+      }
+
+      if (value < current.data) {
+        current = current.left;
+      } else {
+        current = current.right;
+      }
+
+      depthCounter++;
+    }
+
+    return null; // value not found
+  }
+
   prettyPrint = (node = this.root, prefix = "", isLeft = true) => {
     if (node === null) {
       return;
@@ -248,3 +270,7 @@ tree.preOrderForEach((node) => console.log(node.data));
 
 console.log("Post-order:");
 tree.postOrderForEach((node) => console.log(node.data));
+
+console.log("Tree Height:")
+console.log(tree.height(4));
+console.log(tree.depth(4));
